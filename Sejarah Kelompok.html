@@ -626,7 +626,7 @@
 
     <!-- Spreadsheet mentah -->
     <section class="card">
-      <details class="raw" id="rawDetails">
+      <details class="raw" id="rawDetails" open>
         <summary>Lihat tabel spreadsheet lengkap</summary>
         <div class="embed-box embed-sheet" id="boxSheet">
           <iframe id="frameSheet" title="Data Sejarah Kelompok POKDAKAN"></iframe>
@@ -634,6 +634,9 @@
         <div class="action-row">
           <a id="linkSheet" href="#" class="btn-outline" target="_blank" rel="noopener">
             <i class="fa-solid fa-table"></i> Buka Spreadsheet Lengkap
+          </a>
+          <a id="linkOds" href="#" class="btn-outline">
+            <i class="fa-solid fa-download"></i> Unduh File ODS
           </a>
         </div>
       </details>
@@ -669,6 +672,7 @@
       GFORM:  "https://docs.google.com/forms/d/e/1FAIpQLScWn3a86X5cH_2Wv9C3m5bKMtfw1agT7zRT0MoPgidgvk0TWw/viewform",
       SHEET:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTq6cN6ZKgEmpDgFLxze74aRA-2SnYcwYdck776LYaQSqUbBbYYnVTNsjD6Qhpzx5eaTAm7-cBArHD4/pubhtml",
       LOOKER: "https://datastudio.google.com/embed/reporting/390adef1-160d-4a47-ad01-43f744d08809/page/page_12345",
+      ODS:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vTq6cN6ZKgEmpDgFLxze74aRA-2SnYcwYdck776LYaQSqUbBbYYnVTNsjD6Qhpzx5eaTAm7-cBArHD4/pub?output=ods",
       TOKEN_KEYWORD: "token kelompok"
     };
     const LOOKER_REFRESH_MS = 5 * 60 * 1000;
@@ -719,6 +723,9 @@
 
     document.getElementById("linkForm").href = ready(CONFIG.GFORM) ? formUrl() : "#";
     document.getElementById("linkSheet").href = ready(CONFIG.SHEET) ? CONFIG.SHEET.split("?")[0] : "#";
+
+    document.getElementById("linkOds").href = CONFIG.ODS;
+    loadSheetFrame();
 
     loadLooker();
     setInterval(() => { if (!document.hidden) loadLooker(); }, LOOKER_REFRESH_MS);
